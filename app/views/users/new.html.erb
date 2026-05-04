@@ -25,7 +25,7 @@
 </form>
 <% end %>
 
-<%= form_with model: @user, data: { turbo: false } do |form| %>
+<%= form_with model: @user do |form| %>
   <div>
     <%= form.label :username, "Your Username" %>
     <%= form.text_field :username, value: "guest" %>
