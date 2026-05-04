@@ -1,24 +1,21 @@
-# README
+# Re-former (Forms)
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+This is part of the Forms Project in [The Odin Project's Ruby on Rails Curriculum](https://www.theodinproject.com/).
 
-Things you may want to cover:
+透過手刻 HTML form 與使用 `form_with` helper 的對比，理解 Rails 表單的底層機制：CSRF 防護、params 巢狀結構、Strong Parameters。
 
-* Ruby version
+## Stack
 
-* System dependencies
+- Ruby 3.4.6 / Rails 8.1
+- SQLite + Solid Cache / Solid Queue / Solid Cable
+- Hotwire (Turbo + Stimulus) + importmap-rails + Propshaft
 
-* Configuration
+## Run
 
-* Database creation
+```bash
+bin/setup           # install deps, prepare DB, start server
+bin/rails server    # start dev server only
+bin/rails test      # run tests
+```
 
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+Then visit <http://localhost:3000/users/new>.
