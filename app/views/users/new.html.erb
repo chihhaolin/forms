@@ -1,6 +1,6 @@
-<h1>New User (Stage 1: 純 HTML 手刻表單)</h1>
+<h1>New User (Stage 3: form_with helper)</h1>
 
-<%# 階段一：完全不使用任何 Rails helper，純 HTML。 %>
+<% if false # ===== 階段一/二的純 HTML 寫法保留對照 ===== %>
 <form action="/users" method="post" accept-charset="UTF-8" data-turbo="false">
   <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
 
@@ -23,3 +23,25 @@
     <button type="submit">Create User</button>
   </div>
 </form>
+<% end %>
+
+<%= form_with model: @user, data: { turbo: false } do |form| %>
+  <div>
+    <%= form.label :username, "Your Username" %>
+    <%= form.text_field :username, value: "guest" %>
+  </div>
+
+  <div>
+    <%= form.label :email, "Email Address" %>
+    <%= form.email_field :email, placeholder: "example@example.com" %>
+  </div>
+
+  <div>
+    <%= form.label :password %>
+    <%= form.password_field :password %>
+  </div>
+
+  <div>
+    <%= form.submit "Create User" %>
+  </div>
+<% end %>
